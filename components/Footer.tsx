@@ -13,19 +13,19 @@ export const Footer: React.FC = () => {
             <span className="text-lg font-bold tracking-tight text-gray-900 uppercase">The Butcher</span>
           </div>
           <p className="text-sm text-gray-500">
-            Professional Barbering since 2018. <br />
-            Marnate (VA), Italy.
+            Barberia Professionale dal 2018. <br />
+            Marnate (VA), Italia.
           </p>
         </div>
         
         <div className="flex gap-12 text-sm font-medium text-gray-600">
           <div className="flex flex-col gap-2">
-            <span className="text-gray-900 font-bold">Contact</span>
-            <a href="tel:+390000000" className="hover:text-black">Call Us</a>
-            <a href="mailto:info@thebutcher.it" className="hover:text-black">Email Us</a>
+            <span className="text-gray-900 font-bold">Contatti</span>
+            <a href="tel:+390000000" className="hover:text-black">Chiamaci</a>
+            <a href="mailto:info@thebutcher.it" className="hover:text-black">Scrivici</a>
           </div>
           <div className="flex flex-col gap-2">
-            <span className="text-gray-900 font-bold">Follow</span>
+            <span className="text-gray-900 font-bold">Seguici</span>
             <a href="#" className="hover:text-black">Instagram</a>
             <a href="#" className="hover:text-black">Facebook</a>
           </div>
@@ -33,7 +33,7 @@ export const Footer: React.FC = () => {
 
         <div className="text-right text-xs text-gray-400">
           <p>© 2024 The Butcher Barbershop.</p>
-          <p>Privacy Policy • Terms of Service</p>
+          <p>Privacy Policy • Termini di Servizio</p>
         </div>
       </div>
     </footer>

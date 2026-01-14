@@ -8,12 +8,11 @@ export const Hero: React.FC = () => {
   
   // Parallax effects for different elements
   const textY = useTransform(scrollY, [0, 500], [0, 150]);
-  const imageY = useTransform(scrollY, [0, 500], [0, -100]);
   const opacity = useTransform(scrollY, [0, 400], [1, 0]);
 
   // Proximity mouse effect
-  const mouseX = useSpring(0);
-  const mouseY = useSpring(0);
+  const mouseX = useSpring(0, { stiffness: 150, damping: 30 });
+  const mouseY = useSpring(0, { stiffness: 150, damping: 30 });
 
   const handleMouseMove = (e: React.MouseEvent) => {
     const { clientX, clientY } = e;
@@ -26,74 +25,74 @@ export const Hero: React.FC = () => {
     <section 
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative min-h-screen flex flex-col items-center justify-center pt-24 px-6 overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center pt-24 px-6 overflow-hidden bg-white"
     >
       <motion.div 
         style={{ y: textY, opacity }}
         className="relative z-10 text-center max-w-4xl"
       >
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-bold tracking-wider uppercase mb-6"
-        >
-          Barbershop • Marnate, Italy
-        </motion.div>
-        
         <motion.h1 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="text-6xl md:text-8xl font-extrabold text-gray-900 leading-[1.1] tracking-tighter mb-8"
+          className="text-6xl md:text-8xl lg:text-9xl font-extrabold text-gray-900 leading-[0.9] tracking-[-0.05em] mb-10"
         >
-          Sharp cuts, <br /> 
-          <span className="text-gray-400">relaxed vibes.</span>
+          Taglio d'eccellenza, <br /> 
+          <span className="text-gray-300">stile senza tempo.</span>
         </motion.h1>
 
         <motion.p 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-xl md:text-2xl text-gray-500 mb-10 max-w-2xl mx-auto leading-relaxed"
+          className="text-xl md:text-2xl text-gray-500 mb-12 max-w-2xl mx-auto leading-relaxed font-medium"
         >
-          Elevate your grooming experience at The Butcher. We blend traditional craftsmanship with a modern, laid-back atmosphere.
+          Eleva la tua esperienza di grooming presso The Butcher. Uniamo l'artigianato tradizionale a un'atmosfera moderna e sofisticata.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          className="flex flex-col sm:flex-row items-center justify-center gap-5"
         >
-          <button className="w-full sm:w-auto px-8 py-4 bg-black text-white text-lg font-bold rounded-2xl shadow-2xl hover:bg-gray-800 hover:shadow-gray-200 transition-all hover:-translate-y-1">
-            Book Now
+          <button className="w-full sm:w-auto px-10 py-5 bg-black text-white text-lg font-bold rounded-2xl shadow-xl hover:bg-gray-800 transition-all hover:-translate-y-1 active:scale-95 whitespace-nowrap">
+            <span className="sm:hidden">Prenota Ora</span>
+            <span className="hidden sm:inline">Prenota un Appuntamento</span>
           </button>
-          <button className="w-full sm:w-auto px-8 py-4 bg-white text-black text-lg font-bold rounded-2xl border border-gray-100 shadow-sm hover:bg-gray-50 transition-all">
-            View Services
+          <button className="w-full sm:w-auto px-10 py-5 bg-white text-black text-lg font-bold rounded-2xl border border-gray-100 shadow-sm hover:bg-gray-50 transition-all active:scale-95">
+            Scopri i Servizi
           </button>
         </motion.div>
       </motion.div>
 
-      {/* Floating images - Parallax Proximity */}
+      {/* Floating images */}
       <motion.div 
+        initial={{ opacity: 0, scale: 0.8, rotate: -15 }}
+        whileInView={{ opacity: 1, scale: 1, rotate: -12 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
         style={{ x: mouseX, y: mouseY }}
-        className="absolute bottom-20 left-10 md:left-20 w-48 h-64 md:w-64 md:h-80 bg-gray-200 rounded-[2.5rem] overflow-hidden shadow-2xl hidden lg:block rotate-[-12deg]"
+        className="absolute bottom-20 left-10 md:left-20 w-56 h-72 md:w-72 md:h-96 bg-gray-100 rounded-[3rem] overflow-hidden shadow-2xl hidden lg:block"
       >
         <img 
-          src="https://picsum.photos/seed/barber1/600/800" 
-          alt="Barber at work" 
+          src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&q=80&w=1200" 
+          alt="Precisione nel taglio" 
           className="w-full h-full object-cover"
         />
       </motion.div>
 
       <motion.div 
-        style={{ x: mouseX, y: useTransform(mouseY, (v) => -v) }}
-        className="absolute top-40 right-10 md:right-20 w-48 h-64 md:w-64 md:h-80 bg-gray-200 rounded-[2.5rem] overflow-hidden shadow-2xl hidden lg:block rotate-[8deg]"
+        initial={{ opacity: 0, scale: 0.8, rotate: 10 }}
+        whileInView={{ opacity: 1, scale: 1, rotate: 8 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        style={{ x: useTransform(mouseX, (v) => -v), y: useTransform(mouseY, (v) => -v) }}
+        className="absolute top-40 right-10 md:right-20 w-56 h-72 md:w-72 md:h-96 bg-gray-100 rounded-[3rem] overflow-hidden shadow-2xl hidden lg:block"
       >
         <img 
-          src="https://picsum.photos/seed/barber2/600/800" 
-          alt="Barber chair" 
+          src="https://images.unsplash.com/photo-1622286332307-0c73a9b71554?auto=format&fit=crop&q=80&w=1200" 
+          alt="Rituale di benessere" 
           className="w-full h-full object-cover"
         />
       </motion.div>

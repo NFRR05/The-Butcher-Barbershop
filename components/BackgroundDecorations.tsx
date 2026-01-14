@@ -12,11 +12,11 @@ export const BackgroundDecorations: React.FC = () => {
     <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
       <motion.div
         style={{ y: y1 }}
-        className="absolute top-[-10%] left-[-5%] w-[40vw] h-[40vw] rounded-full bg-blue-100/50 blur-shape"
+        className="absolute top-[-10%] left-[-5%] w-[40vw] h-[40vw] rounded-full bg-gray-100/50 blur-shape"
       />
       <motion.div
         style={{ y: y2 }}
-        className="absolute top-[30%] right-[-10%] w-[35vw] h-[35vw] rounded-full bg-indigo-50/60 blur-shape"
+        className="absolute top-[30%] right-[-10%] w-[35vw] h-[35vw] rounded-full bg-slate-50/60 blur-shape"
       />
       <motion.div
         style={{ y: y3 }}
