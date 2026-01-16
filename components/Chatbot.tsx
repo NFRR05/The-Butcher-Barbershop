@@ -1,14 +1,92 @@
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageSquare, X, Send } from 'lucide-react';
+import { MessageSquare, X, Send, Loader2 } from 'lucide-react';
+
+interface Message {
+  id: string;
+  text: string;
+  sender: 'user' | 'bot';
+}
 
 export const Chatbot: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      id: '1',
+      text: "Ciao! Sono l'assistente virtuale di The Butcher. Come posso aiutarti oggi?",
+      sender: 'bot'
+    }
+  ]);
+  const [inputMessage, setInputMessage] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  const sendMessage = async () => {
+    if (!inputMessage.trim()) return;
+
+    const userMsg: Message = {
+      id: Date.now().toString(),
+      text: inputMessage,
+      sender: 'user'
+    };
+
+    setMessages(prev => [...prev, userMsg]);
+    setInputMessage('');
+    setIsLoading(true);
+
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ message: userMsg.text }),
+      });
+
+      const data = await response.json();
+
+      if (data.response) {
+        const botMsg: Message = {
+          id: (Date.now() + 1).toString(),
+          text: data.response,
+          sender: 'bot'
+        };
+        setMessages(prev => [...prev, botMsg]);
+      } else {
+        throw new Error('No response');
+      }
+    } catch (error) {
+      console.error(error);
+      const errorMsg: Message = {
+        id: (Date.now() + 1).toString(),
+        text: "Scusa, ho avuto un problema di connessione. Riprova più tardi.",
+        sender: 'bot'
+      };
+      setMessages(prev => [...prev, errorMsg]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  };
 
   return (
     <div className="fixed bottom-6 right-6 z-[60] flex flex-col items-end">
-      {/* Mock Chat Window */}
+      {/* Chat Window */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -28,9 +106,10 @@ export const Chatbot: React.FC = () => {
                   <p className="text-[10px] text-green-500 font-bold uppercase tracking-widest">Online</p>
                 </div>
               </div>
-              <button 
+              <button
                 onClick={() => setIsOpen(false)}
                 className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+                aria-label="Chiudi chat"
               >
                 <X size={20} className="text-gray-400" />
               </button>
@@ -38,27 +117,52 @@ export const Chatbot: React.FC = () => {
 
             {/* Messages Area */}
             <div className="flex-1 p-6 overflow-y-auto space-y-4 bg-gradient-to-b from-transparent to-gray-50/50">
-              <div className="bg-white border border-gray-100 p-4 rounded-2xl rounded-tl-none shadow-sm max-w-[85%]">
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  Ciao! Sono l'assistente virtuale di The Butcher. Come posso aiutarti oggi?
-                </p>
-              </div>
-              <div className="bg-black text-white p-4 rounded-2xl rounded-tr-none shadow-sm max-w-[85%] ml-auto">
-                <p className="text-sm leading-relaxed">
-                  Vorrei sapere la disponibilità per un taglio oggi.
-                </p>
-              </div>
+              {messages.map((msg) => (
+                <div
+                  key={msg.id}
+                  className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
+                >
+                  <div
+                    className={`
+                      max-w-[85%] p-4 rounded-2xl shadow-sm text-sm leading-relaxed
+                      ${msg.sender === 'user'
+                        ? 'bg-black text-white rounded-tr-none'
+                        : 'bg-white border border-gray-100 text-gray-600 rounded-tl-none'}
+                    `}
+                  >
+                    <p>{msg.text}</p>
+                  </div>
+                </div>
+              ))}
+              {isLoading && (
+                <div className="flex justify-start">
+                  <div className="bg-white border border-gray-100 p-4 rounded-2xl rounded-tl-none shadow-sm flex items-center gap-2">
+                    <Loader2 size={16} className="animate-spin text-gray-400" />
+                    <span className="text-xs text-gray-400">Sta scrivendo...</span>
+                  </div>
+                </div>
+              )}
+              <div ref={messagesEndRef} />
             </div>
 
             {/* Input Area */}
             <div className="p-4 bg-white/50 backdrop-blur-md border-t border-gray-100/50">
               <div className="relative flex items-center">
-                <input 
-                  type="text" 
+                <input
+                  type="text"
+                  value={inputMessage}
+                  onChange={(e) => setInputMessage(e.target.value)}
+                  onKeyPress={handleKeyPress}
                   placeholder="Scrivi un messaggio..."
+                  aria-label="Scrivi un messaggio"
                   className="w-full pl-5 pr-12 py-3 bg-white border border-gray-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all"
                 />
-                <button className="absolute right-2 p-2 bg-black text-white rounded-xl hover:scale-105 active:scale-95 transition-all">
+                <button
+                  onClick={sendMessage}
+                  disabled={isLoading || !inputMessage.trim()}
+                  className="absolute right-2 p-2 bg-black text-white rounded-xl hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:hover:scale-100"
+                  aria-label="Invia messaggio"
+                >
                   <Send size={16} />
                 </button>
               </div>
@@ -80,25 +184,26 @@ export const Chatbot: React.FC = () => {
         }}
         transition={{ type: "spring", stiffness: 400, damping: 30 }}
         className="group relative h-16 flex items-center justify-center overflow-hidden"
+        aria-label={isOpen ? "Chiudi chat assistente" : "Apri chat assistente"}
       >
         {/* Layered Glass/Reflective Effects */}
         <div className="absolute inset-0 bg-black shadow-[0_20px_40px_-12px_rgba(0,0,0,0.4)]" />
-        
+
         {/* Top Reflective Highlight */}
         <div className="absolute inset-0 bg-gradient-to-b from-white/20 to-transparent pointer-events-none" />
-        
+
         {/* Internal Glow */}
         <div className="absolute inset-[1px] border border-white/10 rounded-full pointer-events-none" />
-        
+
         {/* Glass Reflection Flare */}
-        <motion.div 
+        <motion.div
           animate={{ x: [-150, 250] }}
           transition={{ duration: 3, repeat: Infinity, ease: "linear", repeatDelay: 4 }}
           className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent w-full skew-x-12"
         />
 
         {/* Content Wrapper */}
-        <motion.div 
+        <motion.div
           variants={{
             initial: { paddingLeft: "0px", paddingRight: "0px" },
             hover: { paddingLeft: "20px", paddingRight: "20px" },

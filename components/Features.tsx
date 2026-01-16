@@ -2,6 +2,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Scissors, Coffee, Clock, Sparkles } from 'lucide-react';
+import featurePrecision from '../assets/images/hero-precision.jpg';
 
 const FEATURE_GRID = [
   {
@@ -21,7 +22,7 @@ const FEATURE_GRID = [
   },
   {
     title: "Comfort Totale",
-    description: "Rilassati sulle nostre poltrone di lusso con una selezione di bevande di cortesia.",
+    description: "Rilassati sulle nostre poltrone e goditi un momento di vera pausa dalla frenesia quotidiana.",
     icon: Coffee,
   }
 ];
@@ -31,8 +32,8 @@ export const Features: React.FC = () => {
     <section id="services" className="py-32 px-6 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-20 items-center">
-          
-          <motion.div 
+
+          <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -40,14 +41,11 @@ export const Features: React.FC = () => {
             className="relative hidden lg:block"
           >
             <div className="relative aspect-[4/5] rounded-t-[10rem] rounded-b-[4rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.15)] bg-gray-50">
-              <img 
-                src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&q=80&w=1200" 
-                alt="Maestria della precisione" 
+              <img
+                src={featurePrecision}
+                alt="Maestria della precisione"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute -bottom-6 -left-6 w-24 h-24 bg-black rounded-2xl rotate-12 flex items-center justify-center shadow-xl">
-                 <Scissors className="text-white w-10 h-10" />
-              </div>
             </div>
           </motion.div>
 
@@ -62,7 +60,7 @@ export const Features: React.FC = () => {
                 <div className="w-2 h-4 bg-black rounded-sm" />
                 <span className="text-black font-bold tracking-[0.2em] uppercase text-xs">Perché Sceglierci?</span>
               </div>
-              
+
               <h2 className="text-5xl md:text-7xl font-extrabold text-gray-900 tracking-tighter leading-[1.1] mb-8">
                 Quando cerchi <span className="inline-block px-4 bg-gray-100 text-black rounded-xl">l'eccellenza</span> <br />
                 Scegli <span className="inline-block px-4 bg-gray-100 text-black rounded-xl">The Butcher</span>
@@ -104,3 +102,4 @@ export const Features: React.FC = () => {
     </section>
   );
 };
+

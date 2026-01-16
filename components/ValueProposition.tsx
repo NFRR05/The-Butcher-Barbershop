@@ -1,6 +1,7 @@
 
 import React, { useRef } from 'react';
 import { motion, useSpring, useTransform } from 'framer-motion';
+import aboutMain from '../assets/images/about-main.jpg';
 
 export const ValueProposition: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -45,7 +46,7 @@ export const ValueProposition: React.FC = () => {
             <p className="text-xl text-gray-500 mb-12 leading-relaxed font-medium">
               Utilizziamo esclusivamente prodotti italiani di alta gamma e tecniche artigianali per garantire che ogni visita sia un momento di autentica rigenerazione.
             </p>
-            
+
             <div className="flex items-center gap-6">
               <div className="flex -space-x-4">
                 {[1, 2, 3, 4].map(i => (
@@ -72,26 +73,17 @@ export const ValueProposition: React.FC = () => {
             className="relative cursor-none group"
           >
             <div className="aspect-[4/5] rounded-[4rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.1)] relative z-10 transition-transform duration-700 ease-out group-hover:scale-[1.01]">
-              <img 
-                src="https://images.unsplash.com/photo-1622286332307-0c73a9b71554?auto=format&fit=crop&q=80&w=1200" 
-                alt="Il Rituale" 
+              <img
+                src={aboutMain}
+                alt="Il Rituale"
                 className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
               />
             </div>
-            
-            <motion.div 
+
+            <motion.div
               style={{ x: shape1X, y: shape1Y }}
               className="absolute -top-12 -right-12 w-64 h-64 bg-gray-100 rounded-full mix-blend-multiply filter blur-3xl opacity-50"
             />
-            
-            <motion.div 
-              style={{ x: useTransform(mouseX, (v) => v * 3), y: useTransform(mouseY, (v) => v * 3) }}
-              className="absolute inset-0 pointer-events-none z-20 hidden group-hover:flex items-center justify-center"
-            >
-              <div className="px-6 py-3 bg-white/90 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/20 text-black font-bold text-sm tracking-tight">
-                VIVI IL RITUALE
-              </div>
-            </motion.div>
           </motion.div>
         </div>
       </div>

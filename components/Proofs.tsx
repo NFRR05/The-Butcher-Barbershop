@@ -1,44 +1,58 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Quote } from 'lucide-react';
+import { Quote, User } from 'lucide-react';
 
 const REVIEWS = [
   {
-    name: "Matteo G.",
-    role: "Cliente Verificato",
-    content: "La migliore sfumatura della zona di Varese. La precisione qui è un'ossessione, non un optional. Un vero professionista.",
-    avatar: "https://i.pravatar.cc/150?u=matteo"
+    name: "Sergio G.",
+    role: "Cliente Google",
+    content: "Bravissimi e simpatici ,consigliato per tutte le età . Il locale e accogliente c'è musica di sottofondo."
   },
   {
-    name: "Simone V.",
-    role: "Cliente Verificato",
-    content: "Atmosfera incredibile. Ti senti a casa mentre ricevi un servizio di altissimo livello. Il caffè poi è la ciliegina sulla torta.",
-    avatar: "https://i.pravatar.cc/150?u=simone"
+    name: "Leo",
+    role: "Cliente Google",
+    content: "Ho avuto un'ottima esperienza al The Butcher, la barberia gestita da Gioacchino e Simone. Sono sempre puntuali e molto accurati nel loro lavoro... Consiglio vivamente!"
   },
   {
-    name: "Federico L.",
-    role: "Cliente Verificato",
-    content: "The Butcher è la gemma nascosta di Marnate. Sanno esattamente come gestire ogni tipo di capello. Mai più senza.",
-    avatar: "https://i.pravatar.cc/150?u=federico"
+    name: "Gabriele M.",
+    role: "Cliente Google",
+    content: "Dopo anni alla ricerca del taglio perfetto, ho trovato un luogo dove ogni taglio riesce a stupirmi e valorizzarmi. Sempre disponibili, professionali e precisi."
   },
   {
-    name: "Gianluca M.",
-    role: "Cliente Verificato",
-    content: "Qualità costante. Vengo qui da 3 anni e non sono mai uscito deluso. Puntualità e pulizia al top.",
-    avatar: "https://i.pravatar.cc/150?u=gianluca"
+    name: "Matteo B.",
+    role: "Cliente Google",
+    content: "Ormai una certezza, in poco tempo ti fanno un bel taglio e proprio come lo vuoi tu."
   },
   {
-    name: "Alessandro P.",
-    role: "Cliente Verificato",
-    content: "Prodotti premium e una mano ferma. È più di un taglio di capelli, è un momento di relax totale nel caos quotidiano.",
-    avatar: "https://i.pravatar.cc/150?u=alessandro"
+    name: "Marco T.",
+    role: "Cliente Google",
+    content: "Dopo svariati tentativi falliti da altre parti finalmente una rasatura barba professionale. Gioacchino professionale preparato e cordiale."
   },
   {
-    name: "Roberto F.",
-    role: "Cliente Verificato",
-    content: "Davide e il team sono veri artisti. Professionalità millimetrica e ottimi consigli sullo stile più adatto a te.",
-    avatar: "https://i.pravatar.cc/150?u=roberto"
+    name: "Riccardo L.",
+    role: "Cliente Google",
+    content: "Studio nuovo con un barbiere di molta esperienza! Ottimo rapporto qualità prezzo per il servizio offerto!"
+  },
+  {
+    name: "Luca M.",
+    role: "Cliente Google",
+    content: "The Butcher è una barberia di prim'ordine: attrezzatissima, con professionisti esperti che sanno esattamente il fatto loro. Ogni taglio è preciso."
+  },
+  {
+    name: "Gianmarco G.",
+    role: "Cliente Google",
+    content: "Ogni volta è una garanzia, da Gio servizio serietà e qualità da 5 stelle💪🏻"
+  },
+  {
+    name: "Tiziano M.",
+    role: "Cliente Google",
+    content: "Ottimo servizio e personale molto professionale oltre a grande simpatia e cordialità....il servizio è veramente valido."
+  },
+  {
+    name: "Gabriele F.",
+    role: "Cliente Google",
+    content: "Professionalità e simpatia caratterizzano questo splendido posto. Consigliatissimo per chi cerca un taglio di alta qualità."
   }
 ];
 
@@ -71,7 +85,9 @@ const ScrollingRow = ({ items, direction = 1, speed = 40 }: { items: typeof REVI
               "{review.content}"
             </p>
             <div className="flex items-center gap-4">
-              <img src={review.avatar} alt={review.name} className="w-12 h-12 rounded-full object-cover" />
+              <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center">
+                <User className="w-6 h-6 text-gray-400" />
+              </div>
               <div>
                 <h4 className="font-bold text-gray-900 text-base">{review.name}</h4>
                 <p className="text-xs text-gray-400 font-semibold uppercase tracking-wider">{review.role}</p>
@@ -96,9 +112,9 @@ export const Proofs: React.FC = () => {
             className="inline-flex items-center bg-black rounded-full pl-1 pr-6 py-1.5 shadow-xl mb-12 hover:scale-105 transition-transform cursor-pointer"
           >
             <div className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center mr-3">
-              <span className="text-white text-xs">★</span>
+              <span className="text-white text-xs">G</span>
             </div>
-            <span className="text-white text-[13px] font-bold tracking-tight">Valutato 4.9/5 da oltre 500 persone</span>
+            <span className="text-white text-[13px] font-bold tracking-tight">Valutato 4.9/5 su Google</span>
           </motion.div>
 
           <motion.h2

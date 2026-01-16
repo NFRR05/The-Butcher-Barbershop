@@ -1,12 +1,13 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import butcherImage from '../assets/images/the-butcher.jpg';
 
 const BARBERS = [
   {
     name: "The Butcher",
     specialty: "Maestro Artigiano",
-    image: "https://images.unsplash.com/photo-1517832207067-4db24a2ae47c?auto=format&fit=crop&q=80&w=800"
+    image: butcherImage
   },
   {
     name: "Davide",
@@ -20,7 +21,7 @@ export const Team: React.FC = () => {
     <section id="team" className="pt-32 pb-12 px-6 bg-white">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-24">
-          <motion.span 
+          <motion.span
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -28,7 +29,7 @@ export const Team: React.FC = () => {
           >
             Gli Artigiani
           </motion.span>
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -49,13 +50,13 @@ export const Team: React.FC = () => {
               className="group relative flex flex-col items-center"
             >
               <div className="relative aspect-[4/5] w-full rounded-[3.5rem] overflow-hidden mb-8 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.1)] group-hover:shadow-[0_30px_60px_-10px_rgba(0,0,0,0.15)] transition-all duration-500">
-                <img 
-                  src={barber.image} 
-                  alt={barber.name} 
+                <img
+                  src={barber.image}
+                  alt={barber.name}
                   className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
                 />
-                
-                <motion.div 
+
+                <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   whileHover={{ opacity: 1, y: 0 }}
                   className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-10 pointer-events-none transition-opacity duration-300"

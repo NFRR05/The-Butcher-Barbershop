@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ValueProposition } from './components/ValueProposition';
@@ -10,8 +10,17 @@ import { CTA } from './components/CTA';
 import { Footer } from './components/Footer';
 import { BackgroundDecorations } from './components/BackgroundDecorations';
 import { Chatbot } from './components/Chatbot';
+import { LegalModal } from './components/LegalModal';
 
 const App: React.FC = () => {
+  const [legalModalOpen, setLegalModalOpen] = useState(false);
+  const [legalType, setLegalType] = useState<'privacy' | 'terms'>('privacy');
+
+  const openLegal = (type: 'privacy' | 'terms') => {
+    setLegalType(type);
+    setLegalModalOpen(true);
+  };
+
   return (
     <div className="relative min-h-screen">
       <BackgroundDecorations />
@@ -24,8 +33,16 @@ const App: React.FC = () => {
         <Team />
         <CTA />
       </main>
-      <Footer />
+      <Footer
+        onOpenPrivacy={() => openLegal('privacy')}
+        onOpenTerms={() => openLegal('terms')}
+      />
       <Chatbot />
+      <LegalModal
+        isOpen={legalModalOpen}
+        onClose={() => setLegalModalOpen(false)}
+        type={legalType}
+      />
     </div>
   );
 };
