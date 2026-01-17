@@ -33,7 +33,7 @@ export const Navbar: React.FC = () => {
       <motion.div
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className="w-full max-w-6xl flex items-center justify-between px-4 md:px-8 py-3 bg-white/70 backdrop-blur-xl border border-white/20 rounded-2xl shadow-sm"
+        className="w-full max-w-6xl flex items-center justify-between px-4 md:px-8 py-3 bg-white/90 md:bg-white/70 backdrop-blur-md md:backdrop-blur-xl border border-white/20 rounded-2xl shadow-sm"
       >
         <div className="flex items-center gap-2">
           <span className="text-lg md:text-xl font-bold tracking-tight text-gray-900 uppercase">THE BUTCHER</span>

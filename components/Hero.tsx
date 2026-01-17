@@ -17,6 +17,7 @@ export const Hero: React.FC = () => {
   const mouseY = useSpring(0, { stiffness: 150, damping: 30 });
 
   const handleMouseMove = (e: React.MouseEvent) => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) return;
     const { clientX, clientY } = e;
     const { innerWidth, innerHeight } = window;
     mouseX.set((clientX / innerWidth - 0.5) * 40);

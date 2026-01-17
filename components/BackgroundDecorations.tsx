@@ -9,7 +9,7 @@ export const BackgroundDecorations: React.FC = () => {
   const y3 = useTransform(scrollY, [0, 1000], [0, 100]);
 
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none hidden md:block">
       <motion.div
         style={{ y: y1 }}
         className="absolute top-[-10%] left-[-5%] w-[40vw] h-[40vw] rounded-full bg-gray-100/50 blur-shape"
