@@ -1,42 +1,117 @@
 
 import React from 'react';
+import { Instagram, Facebook, Phone, Mail, MapPin } from 'lucide-react';
+import logo from '../TheButcher_Vector Logotype B_Nero.svg';
 
 export const Footer: React.FC<{ onOpenPrivacy: () => void; onOpenTerms: () => void }> = ({ onOpenPrivacy, onOpenTerms }) => {
   return (
-    <footer className="py-12 px-6 border-t border-gray-100">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-        <div>
-          <div className="flex items-center gap-2 mb-4">
-            <div className="w-6 h-6 bg-black rounded flex items-center justify-center">
-              <span className="text-white font-black text-xs italic">B</span>
+    <footer id="contatti" className="py-16 px-6 bg-gray-50 border-t border-gray-100">
+      <div className="max-w-7xl mx-auto">
+        {/* Main Footer Content */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+          {/* Logo and Description */}
+          <div className="lg:col-span-1">
+            <img src={logo} alt="The Butcher Logo" className="h-8 mb-6" />
+            <p className="text-sm text-gray-600 mb-6 leading-relaxed">
+              Barberia Professionale dal 2019. <br />
+              Via Varese, 49, 21050 Marnate VA, Italia.
+            </p>
+            {/* Social Icons */}
+            <div className="flex gap-3">
+              <a
+                href="https://www.instagram.com/thebutcher_milan/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 bg-black text-white rounded-full flex items-center justify-center hover:bg-gray-800 transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram className="w-5 h-5" />
+              </a>
+              <a
+                href="https://www.facebook.com/people/The-Butcher-Barbershop/100063546765792/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 bg-black text-white rounded-full flex items-center justify-center hover:bg-gray-800 transition-colors"
+                aria-label="Facebook"
+              >
+                <Facebook className="w-5 h-5" />
+              </a>
             </div>
-            <span className="text-lg font-bold tracking-tight text-gray-900 uppercase">The Butcher</span>
           </div>
-          <p className="text-sm text-gray-500">
-            Barberia Professionale dal 2018. <br />
-            Via Varese, 49, 21050 Marnate VA, Italia.
-          </p>
+
+          {/* Opening Hours */}
+          <div>
+            <h3 className="text-gray-900 font-bold text-lg mb-4">Orari di Apertura</h3>
+            <div className="space-y-2 text-sm text-gray-600">
+              <div className="flex justify-between">
+                <span className="font-medium">Lunedì</span>
+                <span>15:00 - 20:00</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="font-medium">Mar - Ven</span>
+                <span>9:00 - 13:00, 15:00 - 20:00</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="font-medium">Sabato</span>
+                <span>9:00 - 19:00</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="font-medium">Domenica</span>
+                <span className="text-red-500">Chiuso</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Contact Info */}
+          <div>
+            <h3 className="text-gray-900 font-bold text-lg mb-4">Contatti</h3>
+            <div className="space-y-3">
+              <a href="tel:+3903311443226" className="flex items-center gap-3 text-sm text-gray-600 hover:text-black transition-colors">
+                <Phone className="w-4 h-4" />
+                <span>0331 1443226</span>
+              </a>
+              <a href="mailto:thebutcherbarbershop@gmail.com" className="flex items-center gap-3 text-sm text-gray-600 hover:text-black transition-colors">
+                <Mail className="w-4 h-4" />
+                <span>thebutcherbarbershop@gmail.com</span>
+              </a>
+              <div className="flex items-start gap-3 text-sm text-gray-600">
+                <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                <span>Via Varese, 49<br />21050 Marnate VA</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Google Map */}
+          <div className="lg:col-span-1">
+            <h3 className="text-gray-900 font-bold text-lg mb-4">Dove Siamo</h3>
+            <div className="w-full h-48 rounded-2xl overflow-hidden shadow-md">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2791.8947!2d8.9289!3d45.5789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47869b5c0c0c0c0d%3A0x1234567890abcdef!2sVia%20Varese%2C%2049%2C%2021050%20Marnate%20VA!5e0!3m2!1sit!2sit!4v1234567890"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="The Butcher Barbershop Location"
+              />
+            </div>
+          </div>
         </div>
 
-        <div className="flex gap-12 text-sm font-medium text-gray-600">
-          <div className="flex flex-col gap-2">
-            <span className="text-gray-900 font-bold">Contatti</span>
-            <a href="tel:+3903311443226" className="hover:text-black">0331 1443226</a>
-            <a href="mailto:thebutcherbarbershop@gmail.com" className="hover:text-black">Scrivici</a>
-          </div>
-          <div className="flex flex-col gap-2">
-            <span className="text-gray-900 font-bold">Seguici</span>
-            <a href="https://www.instagram.com/thebutcher_milan/" target="_blank" rel="noopener noreferrer" className="hover:text-black">Instagram</a>
-            <a href="https://www.facebook.com/people/The-Butcher-Barbershop/100063546765792/" target="_blank" rel="noopener noreferrer" className="hover:text-black">Facebook</a>
-          </div>
-        </div>
-
-        <div className="text-right text-xs text-gray-400">
-          <p className="mb-2">© {new Date().getFullYear()} The Butcher Barbershop.</p>
-          <div className="flex justify-end gap-2">
-            <button onClick={onOpenPrivacy} className="hover:text-black hover:underline">Privacy Policy</button>
-            <span>•</span>
-            <button onClick={onOpenTerms} className="hover:text-black hover:underline">Termini di Servizio</button>
+        {/* Bottom Bar */}
+        <div className="pt-8 border-t border-gray-200">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+            <p>© {new Date().getFullYear()} The Butcher Barbershop. Tutti i diritti riservati.</p>
+            <div className="flex gap-4">
+              <button onClick={onOpenPrivacy} className="hover:text-black hover:underline transition-colors">
+                Privacy Policy
+              </button>
+              <span>•</span>
+              <button onClick={onOpenTerms} className="hover:text-black hover:underline transition-colors">
+                Termini di Servizio
+              </button>
+            </div>
           </div>
         </div>
       </div>

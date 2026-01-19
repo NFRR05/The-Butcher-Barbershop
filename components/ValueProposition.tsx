@@ -27,7 +27,7 @@ export const ValueProposition: React.FC = () => {
   const shape1Y = useTransform(mouseY, (v) => v * 1.5);
 
   return (
-    <section id="about" className="py-24 px-6 overflow-hidden bg-white">
+    <section id="chi-siamo" className="py-24 px-6 overflow-hidden bg-white">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 md:gap-24 items-center">
           <motion.div

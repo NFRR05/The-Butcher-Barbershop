@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { Services } from './components/Services';
 import { ValueProposition } from './components/ValueProposition';
 import { Features } from './components/Features';
 import { Proofs } from './components/Proofs';
@@ -27,6 +28,7 @@ const App: React.FC = () => {
       <Navbar />
       <main>
         <Hero />
+        <Services />
         <ValueProposition />
         <Features />
         <Proofs />

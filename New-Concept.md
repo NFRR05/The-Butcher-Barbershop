@@ -1,14 +1,16 @@
 Cose da modificare nel layout:
-Navbar: aggiiungere burger menu per scelta e scroll sezione
+Navbar: aggiiungere burger menu per mobile per scelta e scroll sezioni
 -----------------------
 
-Hero: riempiemento pagina con hero image
+Hero: riempiemento pagina con hero image grande (usa una di quelle già utilizzate)
 -----------------------
 
 Aggiunzi sezione i servizi
+
+naviga su
 -----------------------
 
-numero recensioni: 100
+numero recensioni: 100 totali (4.9/5 su 100 recensioni per esempio)
 -----------------------
 
 Orari: lunedi 15-20
@@ -22,7 +24,7 @@ Sezione contatti:
 
 aggiunta icone social
 
-aggiunta logo
+aggiunta logo -> TheButcher_Vector Logotype B_Nero.svg
 
 2018 -> 2019
 

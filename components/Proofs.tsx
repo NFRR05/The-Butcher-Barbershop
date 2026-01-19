@@ -114,7 +114,7 @@ export const Proofs: React.FC = () => {
             <div className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center mr-3">
               <span className="text-white text-xs">G</span>
             </div>
-            <span className="text-white text-[13px] font-bold tracking-tight">Valutato 4.9/5 su Google</span>
+            <span className="text-white text-[13px] font-bold tracking-tight">Valutato 4.9/5 su 100 recensioni</span>
           </motion.div>
 
           <motion.h2
