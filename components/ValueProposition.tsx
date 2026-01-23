@@ -27,7 +27,7 @@ export const ValueProposition: React.FC = () => {
   const shape1Y = useTransform(mouseY, (v) => v * 1.5);
 
   return (
-    <section id="chi-siamo" className="py-24 px-6 overflow-hidden bg-white">
+    <section id="chi-siamo" className="py-24 px-6 overflow-hidden bg-black">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 md:gap-24 items-center">
           <motion.div
@@ -36,28 +36,28 @@ export const ValueProposition: React.FC = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-5xl md:text-7xl font-extrabold text-gray-900 leading-[1.1] tracking-tighter mb-10">
+            <h2 className="text-5xl md:text-7xl font-extrabold text-white leading-[1.1] tracking-tighter mb-10">
               Più di un taglio. <br />
-              <span className="text-gray-300">Un rituale di cura.</span>
+              <span className="text-gray-500">Un rituale di cura.</span>
             </h2>
-            <p className="text-xl text-gray-500 mb-8 leading-relaxed font-medium">
+            <p className="text-xl text-gray-400 mb-8 leading-relaxed font-medium">
               Nel cuore di Marnate, abbiamo creato uno spazio dove la precisione incontra la tranquillità. Nessuna fretta, solo barbieri esperti che dedicano il tempo necessario per comprendere il tuo stile.
             </p>
-            <p className="text-xl text-gray-500 mb-12 leading-relaxed font-medium">
+            <p className="text-xl text-gray-400 mb-12 leading-relaxed font-medium">
               Utilizziamo esclusivamente prodotti italiani di alta gamma e tecniche artigianali per garantire che ogni visita sia un momento di autentica rigenerazione.
             </p>
 
             <div className="flex items-center gap-6">
               <div className="flex -space-x-4">
                 {[1, 2, 3, 4].map(i => (
-                  <div key={i} className="w-14 h-14 rounded-full border-4 border-white overflow-hidden bg-gray-100 shadow-sm">
+                  <div key={i} className="w-14 h-14 rounded-full border-4 border-black overflow-hidden bg-gray-800 shadow-sm">
                     <img src={`https://i.pravatar.cc/150?u=user${i}`} alt="cliente" className="grayscale" />
                   </div>
                 ))}
               </div>
               <div>
-                <p className="text-lg font-bold text-gray-900 tracking-tight">Valutato 4.9/5 stelle</p>
-                <p className="text-sm text-gray-400 font-medium">da oltre 500 clienti a Marnate</p>
+                <p className="text-lg font-bold text-white tracking-tight">Valutato 4.9/5 stelle</p>
+                <p className="text-sm text-gray-500 font-medium">da oltre 500 clienti a Marnate</p>
               </div>
             </div>
           </motion.div>
@@ -72,7 +72,7 @@ export const ValueProposition: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="relative cursor-none group"
           >
-            <div className="aspect-[4/5] rounded-[4rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.1)] relative z-10 transition-transform duration-700 ease-out group-hover:scale-[1.01]">
+            <div className="aspect-[4/5] rounded-[4rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(255,255,255,0.05)] relative z-10 transition-transform duration-700 ease-out group-hover:scale-[1.01]">
               <img
                 src={aboutMain}
                 alt="Il Rituale"
@@ -82,7 +82,7 @@ export const ValueProposition: React.FC = () => {
 
             <motion.div
               style={{ x: shape1X, y: shape1Y }}
-              className="absolute -top-12 -right-12 w-64 h-64 bg-gray-100 rounded-full mix-blend-multiply filter blur-3xl opacity-50"
+              className="absolute -top-12 -right-12 w-64 h-64 bg-white/10 rounded-full mix-blend-screen filter blur-3xl opacity-50"
             />
           </motion.div>
         </div>

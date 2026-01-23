@@ -2,6 +2,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import butcherImage from '../assets/images/the-butcher.jpg';
+import davideImage from '../assets/images/davide.jpg';
 
 const BARBERS = [
   {
@@ -12,20 +13,20 @@ const BARBERS = [
   {
     name: "Davide",
     specialty: "Specialista Modern Fades",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800"
+    image: davideImage
   }
 ];
 
 export const Team: React.FC = () => {
   return (
-    <section id="team" className="pt-32 pb-12 px-6 bg-white">
+    <section id="team" className="pt-32 pb-12 px-6 bg-black">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-24">
           <motion.span
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-gray-900 font-bold tracking-widest uppercase text-sm mb-4 block"
+            className="text-gray-400 font-bold tracking-widest uppercase text-sm mb-4 block"
           >
             Gli Artigiani
           </motion.span>
@@ -33,7 +34,7 @@ export const Team: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-5xl md:text-7xl font-extrabold text-gray-900 tracking-tighter"
+            className="text-5xl md:text-7xl font-extrabold text-white tracking-tighter"
           >
             Incontra i Barbieri
           </motion.h2>
@@ -49,7 +50,7 @@ export const Team: React.FC = () => {
               transition={{ delay: index * 0.15, duration: 0.8, ease: [0.21, 1.02, 0.47, 0.98] }}
               className="group relative flex flex-col items-center"
             >
-              <div className="relative aspect-[4/5] w-full rounded-[3.5rem] overflow-hidden mb-8 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.1)] group-hover:shadow-[0_30px_60px_-10px_rgba(0,0,0,0.15)] transition-all duration-500">
+              <div className="relative aspect-[4/5] w-full rounded-[3.5rem] overflow-hidden mb-8 shadow-[0_20px_50px_-10px_rgba(255,255,255,0.05)] group-hover:shadow-[0_30px_60px_-10px_rgba(255,255,255,0.1)] transition-all duration-500">
                 <img
                   src={barber.image}
                   alt={barber.name}
@@ -69,7 +70,7 @@ export const Team: React.FC = () => {
               </div>
 
               <div className="px-4 text-center">
-                <h3 className="text-3xl font-extrabold text-gray-900 tracking-tight group-hover:text-black transition-colors">
+                <h3 className="text-3xl font-extrabold text-white tracking-tight group-hover:text-gray-300 transition-colors">
                   {barber.name}
                 </h3>
               </div>

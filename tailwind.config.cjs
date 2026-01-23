@@ -12,6 +12,15 @@ module.exports = {
                 sans: ['Inter', 'sans-serif'],
                 display: ['Plus Jakarta Sans', 'sans-serif'],
             },
+            colors: {
+                // Override default black to use brand black
+                black: '#010202',
+                // Explicit brand colors for clarity
+                brand: {
+                    black: '#010202',
+                    white: '#FFFFFF',
+                },
+            },
         },
     },
     plugins: [],

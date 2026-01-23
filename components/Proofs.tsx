@@ -102,29 +102,29 @@ const ScrollingRow = ({ items, direction = 1, speed = 40 }: { items: typeof REVI
 
 export const Proofs: React.FC = () => {
   return (
-    <section id="testimonials" className="py-32 bg-[#fafafa] overflow-hidden">
+    <section id="testimonials" className="py-32 bg-black overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col items-center text-center mb-24">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center bg-black rounded-full pl-1 pr-6 py-1.5 shadow-xl mb-12 hover:scale-105 transition-transform cursor-pointer"
+            className="inline-flex items-center bg-white rounded-full pl-1 pr-6 py-1.5 shadow-xl mb-12 hover:scale-105 transition-transform cursor-pointer"
           >
-            <div className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center mr-3">
-              <span className="text-white text-xs">G</span>
+            <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3">
+              <span className="text-black text-xs font-bold">G</span>
             </div>
-            <span className="text-white text-[13px] font-bold tracking-tight">Valutato 4.9/5 su 100 recensioni</span>
+            <span className="text-black text-[13px] font-bold tracking-tight">Valutato 4.9/5 su 100 recensioni</span>
           </motion.div>
 
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-5xl md:text-7xl lg:text-8xl font-extrabold text-gray-900 tracking-[-0.04em] leading-[0.9] max-w-4xl"
+            className="text-5xl md:text-7xl lg:text-8xl font-extrabold text-white tracking-[-0.04em] leading-[0.9] max-w-4xl"
           >
             Cosa dicono di noi <br />
-            <span className="text-gray-300">i nostri clienti.</span>
+            <span className="text-gray-500">i nostri clienti.</span>
           </motion.h2>
         </div>
       </div>

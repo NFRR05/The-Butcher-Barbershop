@@ -2,13 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ========================================
+   Brand Color Variables (Dark Theme)
+   ======================================== */
+:root {
+  --brand-black: #010202;
+  --brand-white: #FFFFFF;
+  --bg: var(--brand-black);
+  --text: var(--brand-white);
+}
+
 /* Custom Styles from index.html moved here */
 body {
-  @apply bg-white overflow-x-hidden;
+  @apply overflow-x-hidden;
+  background: var(--bg);
+  color: var(--text);
 }
 
 .gradient-bg {
-  background: radial-gradient(circle at 50% 50%, rgba(240, 244, 255, 1) 0%, rgba(255, 255, 255, 1) 100%);
+  background: radial-gradient(circle at 50% 50%, rgba(1, 2, 2, 0.9) 0%, rgba(1, 2, 2, 1) 100%);
 }
 
 .blur-shape {
@@ -18,4 +30,9 @@ body {
 
 .perspective-1000 {
   perspective: 1000px;
+}
+
+/* Utility: Invert logo for dark backgrounds */
+.logo-invert {
+  filter: invert(1) brightness(2);
 }

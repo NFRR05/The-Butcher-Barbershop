@@ -65,7 +65,7 @@ const services: Service[] = [
 
 export const Services: React.FC = () => {
     return (
-        <section id="servizi" className="py-24 px-6 bg-gradient-to-b from-white to-gray-50">
+        <section id="servizi" className="py-24 px-6 bg-black">
             <div className="max-w-7xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
@@ -74,10 +74,10 @@ export const Services: React.FC = () => {
                     transition={{ duration: 0.6 }}
                     className="text-center mb-16"
                 >
-                    <h2 className="text-5xl md:text-7xl font-extrabold text-gray-900 mb-6 tracking-tight">
+                    <h2 className="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight">
                         I Nostri Servizi
                     </h2>
-                    <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+                    <p className="text-xl text-gray-400 max-w-2xl mx-auto">
                         Scopri la nostra gamma completa di servizi professionali per la cura dei tuoi capelli e della tua barba.
                     </p>
                 </motion.div>
@@ -132,7 +132,7 @@ export const Services: React.FC = () => {
                         href="https://www.my-booking-app.com/booking/home/GKRxSpDgpxP7yQznD7UwsVXuUkEuV7ks"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center px-10 py-5 bg-black text-white text-lg font-bold rounded-2xl shadow-xl hover:bg-gray-800 transition-all hover:-translate-y-1 active:scale-95"
+                        className="inline-flex items-center px-10 py-5 bg-white text-black text-lg font-bold rounded-2xl shadow-xl hover:bg-gray-100 transition-all hover:-translate-y-1 active:scale-95"
                         aria-label="Prenota un appuntamento (si apre in una nuova finestra)"
                     >
                         Prenota il Tuo Servizio
