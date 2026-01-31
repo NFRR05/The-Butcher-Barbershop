@@ -1,7 +1,10 @@
 
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion, useSpring, useTransform } from 'framer-motion';
 import aboutMain from '../assets/images/about-main.jpg';
+import heroRitual from '../assets/images/hero-ritual.jpg';
+import heroPrecision from '../assets/images/hero-precision.jpg';
+import davide from '../assets/images/davide.jpg';
 
 export const ValueProposition: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -47,19 +50,7 @@ export const ValueProposition: React.FC = () => {
               Utilizziamo esclusivamente prodotti italiani di alta gamma e tecniche artigianali per garantire che ogni visita sia un momento di autentica rigenerazione.
             </p>
 
-            <div className="flex items-center gap-6">
-              <div className="flex -space-x-4">
-                {[1, 2, 3, 4].map(i => (
-                  <div key={i} className="w-14 h-14 rounded-full border-4 border-black overflow-hidden bg-gray-800 shadow-sm">
-                    <img src={`https://i.pravatar.cc/150?u=user${i}`} alt="cliente" className="grayscale" />
-                  </div>
-                ))}
-              </div>
-              <div>
-                <p className="text-lg font-bold text-white tracking-tight">Valutato 4.9/5 stelle</p>
-                <p className="text-sm text-gray-500 font-medium">da oltre 500 clienti a Marnate</p>
-              </div>
-            </div>
+            {/* Rating/avatars removed per request */}
           </motion.div>
 
           <motion.div
@@ -70,15 +61,11 @@ export const ValueProposition: React.FC = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="relative cursor-none group"
+            className="relative group"
           >
-            <div className="aspect-[4/5] rounded-[4rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(255,255,255,0.05)] relative z-10 transition-transform duration-700 ease-out group-hover:scale-[1.01]">
-              <img
-                src={aboutMain}
-                alt="Il Rituale"
-                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-              />
-            </div>
+            <ImageCarousel
+              images={[aboutMain, heroRitual, heroPrecision, davide]}
+            />
 
             <motion.div
               style={{ x: shape1X, y: shape1Y }}
@@ -88,5 +75,62 @@ export const ValueProposition: React.FC = () => {
         </div>
       </div>
     </section>
+  );
+};
+
+type CarouselProps = { images: string[] };
+
+const ImageCarousel: React.FC<CarouselProps> = ({ images }) => {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      setIndex((i) => (i + 1) % images.length);
+    }, 4000);
+    return () => clearInterval(t);
+  }, [images.length]);
+
+  const prev = () => setIndex((i) => (i - 1 + images.length) % images.length);
+  const next = () => setIndex((i) => (i + 1) % images.length);
+
+  return (
+    <div className="aspect-[4/5] rounded-[4rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(255,255,255,0.05)] relative z-10">
+      <div className="w-full h-full relative">
+        {images.map((src, i) => (
+          <img
+            key={i}
+            src={src}
+            alt={`slide-${i}`}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${i === index ? 'opacity-100' : 'opacity-0'}`}
+          />
+        ))}
+
+        <button
+          onClick={prev}
+          aria-label="Prev"
+          className="hidden md:absolute left-4 top-1/2 -translate-y-1/2 bg-black/40 text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-black/60"
+        >
+          ‹
+        </button>
+        <button
+          onClick={next}
+          aria-label="Next"
+          className="hidden md:absolute right-4 top-1/2 -translate-y-1/2 bg-black/40 text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-black/60"
+        >
+          ›
+        </button>
+
+        <div className="absolute left-1/2 -translate-x-1/2 bottom-4 flex gap-2">
+          {images.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setIndex(i)}
+              className={`w-2 h-2 rounded-full ${i === index ? 'bg-white' : 'bg-white/40'}`}
+              aria-label={`Go to slide ${i + 1}`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
   );
 };
