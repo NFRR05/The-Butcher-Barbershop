@@ -13,20 +13,6 @@ interface Service {
 
 const services: Service[] = [
     {
-        name: 'Butcher Experience',
-        description: 'Immergiti in un momento di relax straordinario con rituali di skincare.',
-        price: 'da €28.00',
-        duration: '30 Min',
-        icon: <Star className="w-6 h-6" />,
-    },
-    {
-        name: 'Detoxify Treatment',
-        description: 'Detersione profonda con azione purificante del cuoio capelluto.',
-        price: 'da €9.00',
-        duration: '10 Min',
-        icon: <Sparkles className="w-6 h-6" />,
-    },
-    {
         name: 'Haircut and shampoo',
         description: 'Trattamento completo di taglio e shampoo e consulenza personalizzata.',
         price: 'da €20.00',
@@ -59,6 +45,20 @@ const services: Service[] = [
         description: 'Trattamento completo di taglio, shampoo e barba.',
         price: 'da €32.00',
         duration: '60 Min',
+        icon: <Star className="w-6 h-6" />,
+    },
+    {
+        name: 'Detoxify Treatment',
+        description: 'Detersione profonda con azione purificante del cuoio capelluto.',
+        price: 'da €9.00',
+        duration: '10 Min',
+        icon: <Sparkles className="w-6 h-6" />,
+    },
+    {
+        name: 'Butcher Experience',
+        description: 'Immergiti in un momento di relax straordinario con rituali di skincare.',
+        price: 'da €28.00',
+        duration: '30 Min',
         icon: <Star className="w-6 h-6" />,
     },
 ];

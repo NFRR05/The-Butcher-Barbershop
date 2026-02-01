@@ -1,10 +1,10 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useSpring, useTransform } from 'framer-motion';
-import aboutMain from '../assets/images/about-main.jpg';
-import heroRitual from '../assets/images/hero-ritual.jpg';
-import heroPrecision from '../assets/images/hero-precision.jpg';
-import davide from '../assets/images/davide.jpg';
+import carousel1 from '../assets/images/AndreaDambrosio_08120.jpg';
+import carousel2 from '../assets/images/AndreaDambrosio_08090.jpg';
+import carousel3 from '../assets/images/AndreaDambrosio_07906.jpg';
+import carousel4 from '../assets/images/hero-precision.jpg';
 
 export const ValueProposition: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -64,7 +64,7 @@ export const ValueProposition: React.FC = () => {
             className="relative group"
           >
             <ImageCarousel
-              images={[aboutMain, heroRitual, heroPrecision, davide]}
+              images={[carousel1, carousel2, carousel3, carousel4]}
             />
 
             <motion.div
