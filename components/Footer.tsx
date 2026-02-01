@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Instagram, Facebook, Phone, Mail, MapPin } from 'lucide-react';
-import logo from '../TheButcher_Vector Logotype B_Nero.svg';
+import logo from '../TheButcher_Vector Logotype A_Nero.svg';
 
 export const Footer: React.FC<{ onOpenPrivacy: () => void; onOpenTerms: () => void }> = ({ onOpenPrivacy, onOpenTerms }) => {
   return (
@@ -11,7 +11,7 @@ export const Footer: React.FC<{ onOpenPrivacy: () => void; onOpenTerms: () => vo
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Logo and Description */}
           <div className="lg:col-span-1">
-            <img src={logo} alt="The Butcher Logo" className="h-8 mb-6 logo-invert" />
+            <img src={logo} alt="The Butcher Logo" className="h-12 mb-6 logo-invert" />
             <p className="text-sm text-gray-400 mb-6 leading-relaxed">
               Barberia Professionale dal 2021. <br />
               Via Varese, 49, 21050 Marnate VA, Italia.

@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import logo from '../TheButcher_Vector Logotype B_Nero.svg';
+import logo from '../TheButcher_Vector Logotype A_Nero.svg';
 
 const navLinks = [
   { name: 'Home', href: '#hero' },
@@ -57,7 +57,7 @@ export const Navbar: React.FC = () => {
           className="w-full max-w-6xl flex items-center justify-between px-4 md:px-8 py-3 bg-white/95 md:bg-white/90 backdrop-blur-md md:backdrop-blur-xl border border-gray-200/50 rounded-2xl shadow-lg"
         >
           <div className="flex items-center gap-2">
-            <img src={logo} alt="The Butcher" className="h-8 md:h-10" />
+            <img src={logo} alt="The Butcher" className="h-12 md:h-16" />
           </div>
 
           {/* Desktop Navigation */}
