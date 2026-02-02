@@ -62,12 +62,13 @@ export const Features: React.FC = () => {
               </div>
 
               <h2 className="text-5xl md:text-7xl font-extrabold text-white tracking-tighter leading-[1.1] mb-8">
-                Quando cerchi <span className="inline-block px-4 bg-white/10 text-white rounded-xl">l'eccellenza</span> <br />
-                Scegli <span className="inline-block px-4 bg-white/10 text-white rounded-xl">The Butcher</span>
+                Se cerchi qualità
+                <br />
+                Scegli TheButcher
               </h2>
 
               <p className="text-xl text-gray-400 font-medium leading-relaxed max-w-xl">
-                Non ci limitiamo a tagliare i capelli; curiamo la tua identità attraverso l'uso di strumenti d'avanguardia in un'atmosfera leggendaria.
+                Non ci limitiamo a tagliare i capelli: ascoltiamo, consigliamo e lavoriamo con precisione, utilizzando strumenti all’avanguardia in un ambiente curato e distintivo.
               </p>
             </motion.div>
 

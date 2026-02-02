@@ -41,13 +41,13 @@ export const ValueProposition: React.FC = () => {
           >
             <h2 className="text-5xl md:text-7xl font-extrabold text-white leading-[1.1] tracking-tighter mb-10">
               Più di un taglio. <br />
-              <span className="text-gray-500">Un rituale di cura.</span>
+              <span className="text-gray-500">Un momento dedicato a te.</span>
             </h2>
             <p className="text-xl text-gray-400 mb-8 leading-relaxed font-medium">
-              Nel cuore di Marnate, abbiamo creato uno spazio dove la precisione incontra la tranquillità. Nessuna fretta, solo barbieri esperti che dedicano il tempo necessario per comprendere il tuo stile.
+              Nel cuore di Marnate abbiamo creato uno spazio dove la precisione incontra la tranquillità. Qui non c’è fretta: solo barbieri esperti che dedicano il tempo necessario per comprendere il tuo stile.
             </p>
             <p className="text-xl text-gray-400 mb-12 leading-relaxed font-medium">
-              Utilizziamo esclusivamente prodotti italiani di alta gamma e tecniche artigianali per garantire che ogni visita sia un momento di autentica rigenerazione.
+              Utilizziamo esclusivamente prodotti italiani di alta qualità e tecniche artigianali per garantire che ogni visita sia un momento di autentica rigenerazione.
             </p>
 
             {/* Rating/avatars removed per request */}

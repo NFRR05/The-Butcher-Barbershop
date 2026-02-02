@@ -41,9 +41,8 @@ export const Hero: React.FC = () => {
           transition={{ duration: 0.8, delay: 0.1 }}
           className="text-5xl md:text-7xl lg:text-8xl font-extrabold text-white leading-[1.1] tracking-tight mb-6"
         >
-          From hair to beard
+          Eleva la tua esperienza da The Butcher.
           <br />
-          <span className="text-white/80">we craft</span>
         </motion.h1>
 
         <motion.p
@@ -52,7 +51,7 @@ export const Hero: React.FC = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-xl md:text-2xl text-white/90 mb-12 max-w-2xl mx-auto leading-relaxed font-medium"
         >
-          Eleva la tua esperienza di grooming presso The Butcher. Uniamo l'artigianato tradizionale a un'atmosfera moderna e sofisticata.
+          Tradizione artigiana e stile contemporaneo si incontrano in un ambiente curato e sofisticato.
         </motion.p>
 
         <motion.div
