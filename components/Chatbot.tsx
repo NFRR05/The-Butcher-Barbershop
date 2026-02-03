@@ -147,6 +147,11 @@ export const Chatbot: React.FC = () => {
 
             {/* Input Area */}
             <div className="p-4 bg-white/50 backdrop-blur-md border-t border-gray-100/50">
+              <div className="pb-2 flex justify-center">
+                <p className="text-[10px] text-gray-400 text-center flex items-center gap-1">
+                  IA by OpenAI. Non condividere dati sensibili.
+                </p>
+              </div>
               <div className="relative flex items-center">
                 <input
                   type="text"

@@ -12,6 +12,7 @@ import { Footer } from './components/Footer';
 import { BackgroundDecorations } from './components/BackgroundDecorations';
 import { Chatbot } from './components/Chatbot';
 import { LegalModal } from './components/LegalModal';
+import { CookieBanner } from './components/CookieBanner';
 
 const App: React.FC = () => {
   const [legalModalOpen, setLegalModalOpen] = useState(false);
@@ -40,6 +41,7 @@ const App: React.FC = () => {
         onOpenTerms={() => openLegal('terms')}
       />
       <Chatbot />
+      <CookieBanner onOpenPrivacy={() => openLegal('privacy')} />
       <LegalModal
         isOpen={legalModalOpen}
         onClose={() => setLegalModalOpen(false)}

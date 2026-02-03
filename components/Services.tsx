@@ -91,7 +91,7 @@ export const Services: React.FC = () => {
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: index * 0.1 }}
                             whileHover={{ y: -8, transition: { duration: 0.2 } }}
-                            className="group relative bg-white rounded-3xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100"
+                            className="group relative bg-white rounded-3xl p-8 shadow-sm hover:shadow-2xl transition-shadow duration-300 border border-gray-100"
                         >
                             {/* Icon */}
                             <div className="mb-6 inline-flex items-center justify-center w-14 h-14 bg-black text-white rounded-2xl group-hover:scale-110 transition-transform duration-300">
