@@ -102,7 +102,10 @@ export const Footer: React.FC<{ onOpenPrivacy: () => void; onOpenTerms: () => vo
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-gray-800">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
-            <p>© {new Date().getFullYear()} The Butcher Barbershop. Tutti i diritti riservati.</p>
+            <div className="text-center md:text-left">
+              <p>© {new Date().getFullYear()} The Butcher Barbershop. Tutti i diritti riservati.</p>
+              <p>Partita IVA 03842290128</p>
+            </div>
             <div className="flex gap-4">
               <button onClick={onOpenPrivacy} className="hover:text-white hover:underline transition-colors">
                 Privacy Policy
