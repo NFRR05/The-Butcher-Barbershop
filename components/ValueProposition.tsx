@@ -4,7 +4,10 @@ import { motion, useSpring, useTransform } from 'framer-motion';
 import carousel1 from '../assets/images/AndreaDambrosio_08120.jpg';
 import carousel2 from '../assets/images/AndreaDambrosio_08090.jpg';
 import carousel3 from '../assets/images/AndreaDambrosio_07906.jpg';
-import carousel4 from '../assets/images/hero-precision.jpg';
+import carousel5 from '../assets/images/carousel5.jpeg';
+import carousel6 from '../assets/images/carousel6.jpeg';
+import carousel7 from '../assets/images/carousel7.jpeg';
+import carousel8 from '../assets/images/carousel8.jpeg';
 
 export const ValueProposition: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -64,7 +67,7 @@ export const ValueProposition: React.FC = () => {
             className="relative group"
           >
             <ImageCarousel
-              images={[carousel1, carousel2, carousel3, carousel4]}
+              images={[carousel1, carousel2, carousel3, carousel5, carousel6, carousel7, carousel8]}
             />
 
             <motion.div
