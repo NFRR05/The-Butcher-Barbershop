@@ -78,10 +78,10 @@ export const Navbar: React.FC = () => {
               href="https://www.my-booking-app.com/booking/home/GKRxSpDgpxP7yQznD7UwsVXuUkEuV7ks"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 md:px-6 md:py-3 bg-black text-white text-[10px] sm:text-xs md:text-sm font-semibold rounded-xl hover:bg-gray-800 transition-all active:scale-95 whitespace-nowrap"
+              className="px-5 py-2.5 md:px-6 md:py-3 bg-black text-white text-sm md:text-base font-semibold rounded-xl hover:bg-gray-800 transition-all active:scale-95 whitespace-nowrap"
               aria-label="Prenota un appuntamento (si apre in una nuova finestra)"
             >
-              Prenota Ora
+              Prenota
             </a>
 
             {/* Mobile Menu Button */}
