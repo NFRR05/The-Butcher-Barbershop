@@ -21,7 +21,7 @@ export const CTA: React.FC = () => {
           </h2>
 
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 relative z-10">
+          <div className="flex items-center justify-center relative z-10">
             <a
               href="https://www.my-booking-app.com/booking/home/GKRxSpDgpxP7yQznD7UwsVXuUkEuV7ks"
               target="_blank"
@@ -32,10 +32,6 @@ export const CTA: React.FC = () => {
               <span className="sm:hidden">Prenota Ora</span>
               <span className="hidden sm:inline">Prenota Appuntamento</span>
             </a>
-            <div className="text-gray-500 flex flex-col items-center sm:items-start">
-              <span className="font-bold text-black">Orari di Apertura</span>
-              <span className="text-sm">Mar - Sab: 09:00 - 19:30</span>
-            </div>
           </div>
         </motion.div>
       </div>
