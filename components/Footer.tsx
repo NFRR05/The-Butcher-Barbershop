@@ -86,7 +86,7 @@ export const Footer: React.FC<{ onOpenPrivacy: () => void; onOpenTerms: () => vo
             <h3 className="text-white font-bold text-lg mb-4">Dove Siamo</h3>
             <div className="w-full h-48 rounded-2xl overflow-hidden shadow-lg border border-gray-800">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2791.8947!2d8.9289!3d45.5789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47869b5c0c0c0c0d%3A0x1234567890abcdef!2sVia%20Varese%2C%2049%2C%2021050%20Marnate%20VA!5e0!3m2!1sit!2sit!4v1234567890"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d348.7544329217039!2d8.900787554646945!3d45.63002388488525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47868dfe75ec3605%3A0xb2a489f58fb6cf54!2sThe%20Butcher%20Barbershop!5e0!3m2!1sen!2sit!4v1770552768343!5m2!1sen!2sit"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}

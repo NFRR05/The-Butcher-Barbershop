@@ -43,7 +43,7 @@ export const Features: React.FC = () => {
             <div className="relative aspect-[4/5] rounded-t-[10rem] rounded-b-[4rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(255,255,255,0.05)] bg-gray-900">
               <img
                 src={featurePrecision}
-                alt="Maestria della precisione"
+                alt="Precisione nel taglio - The Butcher Barbershop Marnate"
                 className="w-full h-full object-cover"
               />
             </div>

@@ -53,7 +53,7 @@ export const Team: React.FC = () => {
               <div className="relative aspect-[4/5] w-full rounded-[3.5rem] overflow-hidden mb-8 shadow-[0_20px_50px_-10px_rgba(255,255,255,0.05)] group-hover:shadow-[0_30px_60px_-10px_rgba(255,255,255,0.1)] transition-all duration-500">
                 <img
                   src={barber.image}
-                  alt={barber.name}
+                  alt={`${barber.name} - Barbieri The Butcher Barbershop Marnate`}
                   className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
                 />
 
