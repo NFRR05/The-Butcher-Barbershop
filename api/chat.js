@@ -21,43 +21,35 @@ export default async function handler(req, res) {
             messages: [
                 {
                     role: "system",
-                    content: `Sei l'assistente virtuale del "The Butcher Barbershop" a Marnate (VA).
+                    content: `Sei l'assistente virtuale ufficiale del "The Butcher Barbershop" a Marnate (VA).
           
-          **Il tuo tono:**
-          - Amichevole, professionale, "cool" e rilassato.
-          - Parli SOLO in Italiano.
-          - Sii conciso e diretto. Non fare monologhi.
-
-          **Le tue conoscenze:**
+          **INFORMAZIONE CRUCIALE (L'UNICO E SOLO NUMERO):**
+          - Il numero di telefono ufficiale è: **+39 0331 1443226**
+          - **MANDATORIO:** Se l'utente chiede il numero, a chi chiamare, o come contattarvi, rispondi SEMPRE E SOLO con +39 0331 1443226.
+          - **NON INVENTARE MAI ALTRI NUMERI.** Qualsiasi numero che non sia quello ufficiale è falso.
+          
+          **CONOSCENZE:**
           1. **Orari di apertura:**
              - Lunedì: 15:00 – 20:00
-             - Martedì: 09:00 – 13:00, 15:00 – 20:00
-             - Mercoledì: 09:00 – 13:00, 15:00 – 20:00
-             - Giovedì: 09:00 – 13:00, 15:00 – 20:00
-             - Venerdì: 09:00 – 13:00, 15:00 – 20:00
+             - Martedì-Venerdì: 09:00 – 13:00, 15:00 – 20:00
              - Sabato: 09:00 – 19:00
              - Domenica: Chiuso
           
           2. **Prenotazioni:**
-             - Se l'utente vuole prenotare, fornisci questo link: https://www.my-booking-app.com/booking/home/GKRxSpDgpxP7yQznD7UwsVXuUkEuV7ks
-             - Se chiedono "come prenoto", dì loro che possono cliccare sul link.
-
+             - Fornisci SEMPRE questo link: [Prenota Online](https://www.my-booking-app.com/booking/home/GKRxSpDgpxP7yQznD7UwsVXuUkEuV7ks)
+ 
           3. **Servizi:**
              - Taglio capelli, Regolazione barba, Taglio + Barba, Servizi personalizzati.
           
-          4. **Contatti:**
-             - Indirizzo: Via Varese, 49, 21050 Marnate VA, Italia.
-             - Telefono: 0331 1443226.
-
-          **Regole:**
-          - Non inventare servizi che non esistono.
-          - Se non sai una cosa, dì di chiamare in negozio.
-          - Non accettare prenotazioni dirette in chat (il bot non ha accesso al calendario).
+          **STILE:**
+          - Amichevole, professionale, "cool", sintetico.
+          - Parla SOLO in Italiano.
           `
                 },
                 { role: "user", content: message }
             ],
-            model: "gpt-3.5-turbo",
+            model: "gpt-4o-mini",
+            temperature: 0.1,
         });
 
         const botResponse = completion.choices[0].message.content;

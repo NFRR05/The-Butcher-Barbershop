@@ -3,6 +3,9 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageSquare, X, Send, Loader2 } from 'lucide-react';
 
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+
 interface Message {
   id: string;
   text: string;
@@ -124,13 +127,28 @@ export const Chatbot: React.FC = () => {
                 >
                   <div
                     className={`
-                      max-w-[85%] p-4 rounded-2xl shadow-sm text-sm leading-relaxed
+                      max-w-[85%] p-4 rounded-2xl shadow-sm text-sm leading-relaxed break-words
                       ${msg.sender === 'user'
                         ? 'bg-black text-white rounded-tr-none'
                         : 'bg-white border border-gray-100 text-gray-600 rounded-tl-none'}
                     `}
                   >
-                    <p>{msg.text}</p>
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      components={{
+                        a: ({ node, ...props }) => (
+                          <a
+                            {...props}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`underline font-bold transition-opacity hover:opacity-70 ${msg.sender === 'user' ? 'text-white' : 'text-black'}`}
+                          />
+                        ),
+                        p: ({ node, ...props }) => <p {...props} className="m-0" />
+                      }}
+                    >
+                      {msg.text}
+                    </ReactMarkdown>
                   </div>
                 </div>
               ))}
