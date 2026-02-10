@@ -160,7 +160,7 @@ export const Chatbot: React.FC = () => {
                   onKeyPress={handleKeyPress}
                   placeholder="Scrivi un messaggio..."
                   aria-label="Scrivi un messaggio"
-                  className="w-full pl-5 pr-12 py-3 bg-white border border-gray-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all"
+                  className="w-full pl-5 pr-12 py-3 bg-white border border-gray-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all text-black placeholder:text-gray-400"
                 />
                 <button
                   onClick={sendMessage}
