@@ -19,7 +19,7 @@ export const Footer: React.FC<{ onOpenPrivacy: () => void; onOpenTerms: () => vo
             {/* Social Icons */}
             <div className="flex gap-3">
               <a
-                href="https://www.instagram.com/thebutcher_milan/"
+                href="https://www.instagram.com/thebutcher_milano/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 bg-white text-black rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors"
