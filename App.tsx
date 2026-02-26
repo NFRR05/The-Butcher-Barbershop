@@ -14,6 +14,8 @@ import { Chatbot } from './components/Chatbot';
 import { LegalModal } from './components/LegalModal';
 import { CookieBanner } from './components/CookieBanner';
 
+import { Analytics } from '@vercel/analytics/react';
+
 const App: React.FC = () => {
   const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [legalType, setLegalType] = useState<'privacy' | 'terms'>('privacy');
@@ -47,6 +49,7 @@ const App: React.FC = () => {
         onClose={() => setLegalModalOpen(false)}
         type={legalType}
       />
+      <Analytics />
     </div>
   );
 };
