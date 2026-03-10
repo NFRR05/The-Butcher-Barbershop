@@ -1,9 +1,10 @@
-
-import React from 'react';
-import { Instagram, Facebook, Phone, Mail, MapPin } from 'lucide-react';
+import React, { useState } from 'react';
+import { Instagram, Facebook, Phone, Mail, MapPin, ExternalLink, Map } from 'lucide-react';
 import logo from '../TheButcher_Vector Logotype A_Nero.svg';
 
 export const Footer: React.FC<{ onOpenPrivacy: () => void; onOpenTerms: () => void }> = ({ onOpenPrivacy, onOpenTerms }) => {
+  const [showMap, setShowMap] = useState(false);
+
   return (
     <footer id="contatti" className="py-16 px-6 bg-black border-t border-gray-800">
       <div className="max-w-7xl mx-auto">
@@ -84,17 +85,34 @@ export const Footer: React.FC<{ onOpenPrivacy: () => void; onOpenTerms: () => vo
           {/* Google Map */}
           <div className="lg:col-span-1">
             <h3 className="text-white font-bold text-lg mb-4">Dove Siamo</h3>
-            <div className="w-full h-48 rounded-2xl overflow-hidden shadow-lg border border-gray-800">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d348.7544329217039!2d8.900787554646945!3d45.63002388488525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47868dfe75ec3605%3A0xb2a489f58fb6cf54!2sThe%20Butcher%20Barbershop!5e0!3m2!1sen!2sit!4v1770552768343!5m2!1sen!2sit"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="The Butcher Barbershop Location"
-              />
+            <div className="w-full h-48 rounded-2xl overflow-hidden shadow-lg border border-gray-800 bg-gray-900 relative flex items-center justify-center">
+              {!showMap ? (
+                <div className="text-center p-4">
+                  <Map className="w-8 h-8 text-gray-500 mx-auto mb-3" />
+                  <p className="text-xs text-gray-400 mb-3">
+                    La mappa è disabilitata per tutelare la tua privacy.
+                  </p>
+                  <button
+                    onClick={() => setShowMap(true)}
+                    className="px-4 py-2 bg-white text-black text-xs font-bold rounded-lg hover:bg-gray-200 transition-colors inline-flex items-center gap-2"
+                  >
+                    <ExternalLink size={14} />
+                    Mostra Mappa Google
+                  </button>
+                </div>
+              ) : (
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d348.7544329217039!2d8.900787554646945!3d45.63002388488525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47868dfe75ec3605%3A0xb2a489f58fb6cf54!2sThe%20Butcher%20Barbershop!5e0!3m2!1sen!2sit!4v1770552768343!5m2!1sen!2sit"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="The Butcher Barbershop Location"
+                  className="absolute inset-0"
+                />
+              )}
             </div>
           </div>
         </div>
@@ -106,7 +124,18 @@ export const Footer: React.FC<{ onOpenPrivacy: () => void; onOpenTerms: () => vo
               <p>© {new Date().getFullYear()} The Butcher Barbershop. Tutti i diritti riservati.</p>
               <p>Partita IVA 03842290128</p>
             </div>
-            <div className="flex gap-4">
+            <div className="flex gap-4 items-center flex-wrap justify-center">
+              <button
+                onClick={() => {
+                  localStorage.removeItem('cookie-consent');
+                  window.location.reload();
+                }}
+                className="hover:text-white hover:underline transition-colors"
+                title="Rivedi le tue preferenze sui cookie"
+              >
+                Preferenze Cookie
+              </button>
+              <span>•</span>
               <button onClick={onOpenPrivacy} className="hover:text-white hover:underline transition-colors">
                 Privacy Policy
               </button>

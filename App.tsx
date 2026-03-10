@@ -19,6 +19,7 @@ import { Analytics } from '@vercel/analytics/react';
 const App: React.FC = () => {
   const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [legalType, setLegalType] = useState<'privacy' | 'terms'>('privacy');
+  const [hasConsented, setHasConsented] = useState<boolean | null>(null);
 
   const openLegal = (type: 'privacy' | 'terms') => {
     setLegalType(type);
@@ -43,13 +44,16 @@ const App: React.FC = () => {
         onOpenTerms={() => openLegal('terms')}
       />
       <Chatbot />
-      <CookieBanner onOpenPrivacy={() => openLegal('privacy')} />
+      <CookieBanner
+        onOpenPrivacy={() => openLegal('privacy')}
+        onConsentChange={(consent) => setHasConsented(consent)}
+      />
       <LegalModal
         isOpen={legalModalOpen}
         onClose={() => setLegalModalOpen(false)}
         type={legalType}
       />
-      <Analytics />
+      {hasConsented && <Analytics />}
     </div>
   );
 };
