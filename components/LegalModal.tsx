@@ -34,15 +34,10 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, type })
                     <p className="mb-4">
                         Durante la navigazione, possono essere raccolti i seguenti dati:<br />
                         - <strong>Dati di navigazione:</strong> I sistemi informatici acquisiscono, nel corso del loro normale esercizio, alcuni dati personali la cui trasmissione è implicita nell'uso dei protocolli di comunicazione di Internet (es. indirizzi IP).<br />
-                        - <strong>Dati comunicati dall'utente:</strong> L'invio facoltativo, esplicito e volontario di messaggi agli indirizzi di contatto o tramite l'assistente virtuale comporta l'acquisizione dei dati di contatto del mittente, necessari per rispondere, nonché di tutti i dati personali inclusi nelle comunicazioni.
+                        - <strong>Dati comunicati dall'utente:</strong> L'invio facoltativo, esplicito e volontario di messaggi agli indirizzi di contatto comporta l'acquisizione dei dati di contatto del mittente, necessari per rispondere, nonché di tutti i dati personali inclusi nelle comunicazioni.
                     </p>
 
-                    <h4 className="font-bold mt-4 mb-1">3. Chatbot e Intelligenza Artificiale</h4>
-                    <p className="mb-4">
-                        Questo sito utilizza un assistente virtuale basato su tecnologia OpenAI. Le conversazioni potrebbero essere temporaneamente processate da terze parti (OpenAI) al solo fine di generare una risposta. Si raccomanda di non condividere dati sensibili (dati sanitari, bancari, ecc.) nella chat.
-                    </p>
-
-                    <h4 className="font-bold mt-4 mb-1">4. Finalità del Trattamento</h4>
+                    <h4 className="font-bold mt-4 mb-1">3. Finalità del Trattamento</h4>
                     <p className="mb-4">
                         I dati sono trattati per:<br />
                         - Permettere la navigazione e la consultazione del sito web.<br />
@@ -50,7 +45,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, type })
                         - Difesa in giudizio in caso di abusi.
                     </p>
 
-                    <h4 className="font-bold mt-4 mb-1">5. Link a Terze Parti</h4>
+                    <h4 className="font-bold mt-4 mb-1">4. Link a Terze Parti</h4>
                     <p className="mb-4">
                         Il sito contiene link a piattaforme esterne per la prenotazione (es. My Booking App / Fresha) e social media. Il Titolare non è responsabile per le politiche privacy di questi siti terzi.
                     </p>

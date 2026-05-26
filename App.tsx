@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -10,7 +9,6 @@ import { Team } from './components/Team';
 import { CTA } from './components/CTA';
 import { Footer } from './components/Footer';
 import { BackgroundDecorations } from './components/BackgroundDecorations';
-import { Chatbot } from './components/Chatbot';
 import { LegalModal } from './components/LegalModal';
 import { CookieBanner } from './components/CookieBanner';
 
@@ -43,7 +41,6 @@ const App: React.FC = () => {
         onOpenPrivacy={() => openLegal('privacy')}
         onOpenTerms={() => openLegal('terms')}
       />
-      <Chatbot />
       <CookieBanner
         onOpenPrivacy={() => openLegal('privacy')}
         onConsentChange={(consent) => setHasConsented(consent)}
