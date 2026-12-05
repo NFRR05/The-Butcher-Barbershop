@@ -2,18 +2,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import butcherImage from '../assets/images/the-butcher.jpg';
-import davideImage from '../assets/images/davide.jpg';
 
 const BARBERS = [
   {
     name: "The Butcher",
     specialty: "Maestro Artigiano",
     image: butcherImage
-  },
-  {
-    name: "Davide",
-    specialty: "Specialista Modern Fades",
-    image: davideImage
   }
 ];
 
@@ -40,7 +34,7 @@ export const Team: React.FC = () => {
           </motion.h2>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+        <div className={BARBERS.length > 1 ? "grid md:grid-cols-2 gap-12 max-w-5xl mx-auto" : "grid gap-12 max-w-md mx-auto"}>
           {BARBERS.map((barber, index) => (
             <motion.div
               key={index}
