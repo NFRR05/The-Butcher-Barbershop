@@ -30,7 +30,7 @@ export const Team: React.FC = () => {
             viewport={{ once: true }}
             className="text-5xl md:text-7xl font-extrabold text-white tracking-tighter"
           >
-            Incontra i Barbieri
+            {BARBERS.length > 1 ? "Incontra i Barbieri" : "Incontra il Barbiere"}
           </motion.h2>
         </div>
 
